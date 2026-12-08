@@ -133,7 +133,7 @@ function pmpro_goal_progress_bar_shortcode( $atts ) {
 
 	if ( ! empty( $start_date ) && $use_dates ) {
 		$short_start_date = date( 'Y-m-d', strtotime( $start_date ) );
-		$start_date = date( 'Y-m-d h:m', strtotime($start_date ) );
+		$start_date = $short_start_date . ' 00:00:00';
 		$cache_string .= '_' . $short_start_date;
 	} else {
 		$cache_string .= '_' . 'null';
@@ -141,7 +141,7 @@ function pmpro_goal_progress_bar_shortcode( $atts ) {
 
 	if ( ! empty( $end_date ) && $use_dates ) {
 		$short_end_date = date( 'Y-m-d', strtotime( $end_date ) );
-		$end_date =  date( 'Y-m-d h:m', strtotime($end_date ) );
+		$end_date = $short_end_date . ' 23:59:59';
 		$cache_string .= '_' . $short_end_date;
 	} else {
 		$cache_string .= '_' . 'null';
