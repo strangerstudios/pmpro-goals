@@ -39,12 +39,21 @@ function pmpro_goals_register_block() {
 	wp_register_script( 
 		'pmpro-goals-block', 
 		plugins_url( 'build/index.js', __FILE__ ), 
-		array( 'wp-blocks', 'wp-element', 'wp-editor', 'pmpro_admin' ),
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'pmpro_admin' ),
+		PMPRO_GOALS_VERSION
+	);
+
+	wp_register_style(
+		'pmpro-goals-editor-css',
+		plugins_url( '/css/pmpro-goals.css', __FILE__ ),
+		array(),
 		PMPRO_GOALS_VERSION
 	);
 
 	register_block_type( 'pmpro-goals/goal-progress', array(
+		'api_version' => 3,
 		'editor_script' => 'pmpro-goals-block',
+		'editor_style' => 'pmpro-goals-editor-css',
 		'render_callback' => 'pmpro_goal_progress_bar_shortcode'
 	) );
 
@@ -55,17 +64,6 @@ function pmpro_goals_register_block() {
 	add_shortcode( 'pmpro_goals', 'pmpro_goal_progress_bar_shortcode' );
 }
 add_action( 'init', 'pmpro_goals_register_block' );
-
-function pmpro_goals_block_editor_assets() {
-
-	$editor_css_path = '/css/pmpro-goals.css';
-
-	wp_enqueue_style( 
-		'pmpro-goals-editor-css',
-		plugins_url( $editor_css_path, __FILE__ )
-	);
-}
-add_action( 'enqueue_block_editor_assets', 'pmpro_goals_block_editor_assets' );
 
 // Show goals for PMPro levels funds raised. Quick example.
 function pmpro_goal_progress_bar_shortcode( $atts ) {
