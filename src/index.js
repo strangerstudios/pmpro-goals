@@ -15,8 +15,9 @@ const {
 } = wp.components;
 
 const {
-	InspectorControls
-} = wp.editor;
+	InspectorControls,
+	useBlockProps,
+} = wp.blockEditor;
 
 
 const all_levels = pmpro.all_level_values_and_labels;
@@ -133,7 +134,8 @@ export default registerBlockType(
 
 		edit: props => {
 
-			const { attributes: { goal_type, levels, before, after, goal, revenue, font_color, background_color, fill_color, start_date, end_date, use_dates }, className, setAttributes, isSelected } = props;
+			const { attributes: { goal_type, levels, before, after, goal, revenue, font_color, background_color, fill_color, start_date, end_date, use_dates }, setAttributes, isSelected } = props;
+			const blockProps = useBlockProps();
 
 			return [
 				isSelected && <InspectorControls>
@@ -227,7 +229,7 @@ export default registerBlockType(
 						/>
 					</PanelBody>
 				</InspectorControls>,
-				<div className={className}>
+				<div { ...blockProps }>
 					<div className="pmpro-goals-container" style={{ backgroundColor: background_color, color: font_color, padding: '5px', borderRadius: '5px' }}>
 						<div style={{ backgroundColor: fill_color, padding: '10px', 'width': '50%' }}>{before} {goal * .5} / {goal} {after}</div>
 					</div>
