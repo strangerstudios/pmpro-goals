@@ -39,7 +39,7 @@ function pmpro_goals_register_block() {
 	wp_register_script( 
 		'pmpro-goals-block', 
 		plugins_url( 'build/index.js', __FILE__ ), 
-		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'pmpro_admin' ),
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'react-jsx-runtime', 'pmpro_admin' ),
 		PMPRO_GOALS_VERSION
 	);
 
