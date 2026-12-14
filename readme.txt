@@ -1,7 +1,7 @@
 == Paid Memberships Pro - Goals Progress Bar Add On ==
 Contributors: strangerstudios, andrewlimaza
 Tags: pmpro, paid memberships pro, goals, progress
-Requires at least: 5.0
+Requires at least: 6.6
 Tested up to: 7.2
 Stable tag: 1.2.2
 
